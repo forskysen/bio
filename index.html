@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="shortcut icon" href="resources/favicon.ico" type="image/x-icon">
     <title>Портфолио FORSKYSEN</title>
@@ -11,56 +11,71 @@
     <script src="script/script.js" defer></script>
 </head>
 <body>
-    
+
 <div class="overlay" id="video-unlock">
     <div class="overlay-content">
-        <p>Нажмите, что-бы продолжить</p>
-    </div>
-</div>
-
-<div class="container__volume">
-    <div class="container_vol">
-        <i class="fa-solid fa-volume-high"></i>
-        <input type="range" name="volume" id="volume">
+        <p>Нажмите, чтобы продолжить</p>
     </div>
 </div>
 
 <main>
 
     <video autoplay loop muted playsinline class="background-video" id="bgVideo">
-        <source src="resources/video/povod.mp4" type="video/mp4" >
-        -
+        <source src="resources/video/povod.mp4" type="video/mp4">
     </video>
 
     <div class="video-overlay"></div>
 
     <section class="container__card">
-        <div class="content__card" id="content-card">
-            
+
+        <div class="content__card glass" id="content-card">
             <div class="img__avatar">
-                <img src="resources/images/photo_2026-01-27_09-46-37.jpg">
+                <img src="resources/images/avatar.png" alt="Аватар">
             </div>
             <div class="head__text">
                 <h1 class="nickname">FORSKYSEN</h1>
-                <h2 class="description__nickname">Strong HTML/CSS → Junior Frontend</h2>
-            </div>
-
-
-        </div>
-        
-        <div class="container__icon__menu" id="container__icon__menu">
-            <div class="icon-menu">
-
-                    <i class="fa-solid fa-eye" style="color: rgb(255, 255, 255);"></i>
-                    <span>ㅤ</span>
-                    <a href="https://github.com/forskysen"><i class="fa-brands fa-github" style="color: rgb(255, 255, 255);" ></i></a>
-                    <a href="https://steamcommunity.com/id/SwAccermanWWW/"><i class="fa-brands fa-steam" style="color: rgb(255, 255, 255);"></i></a>
-                    <a href="https://www.youtube.com/@gm_SkySen"><i class="fa-brands fa-youtube" style="color: rgb(255, 255, 255);"></i></a>
-                    <span>ㅤ</span>
-                    <i class="fa-solid fa-eye" style="color: rgb(255, 255, 255);"></i>
-
+                <h2 class="description__nickname">
+                    <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+                </h2>
             </div>
         </div>
+
+        <nav class="links glass" id="links" aria-label="Ссылки">
+            <a class="link-btn" href="https://github.com/forskysen" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+            <a class="link-btn" href="https://steamcommunity.com/id/SwAccermanWWW/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-steam"></i>
+                <span>Steam</span>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+            <a class="link-btn" href="https://www.youtube.com/@gm_SkySen" target="_blank" rel="noopener">
+                <i class="fa-brands fa-youtube"></i>
+                <span>YouTube</span>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+        </nav>
+
+        <div class="player glass" id="player">
+            <div class="player__top">
+                <span class="player__title">Повод</span>
+            </div>
+            <div class="player__row">
+                <button class="player__btn player__btn--main" id="playBtn" aria-label="Пауза">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+                <span class="player__time" id="timeNow">00:00</span>
+                <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка">
+                <span class="player__time" id="timeTotal">00:00</span>
+                <button class="player__btn" id="muteBtn" aria-label="Звук">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="1" aria-label="Громкость">
+            </div>
+        </div>
+
     </section>
 
 </main>
